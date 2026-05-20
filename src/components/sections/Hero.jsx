@@ -7,7 +7,7 @@ import { GithubIcon, LinkedinIcon, InstagramIcon, BRAND_ICON_MAP } from '../ui/B
 /* ── Letter-by-letter reveal animation ── */
 function KineticWord({ text, className = '', delay = 0, outline = false }) {
   return (
-    <span className={`inline-flex overflow-hidden ${className}`} aria-label={text}>
+    <span className={`inline-flex overflow-hidden pb-1 pr-2 sm:pr-3 md:pr-4 ${className}`} aria-label={text}>
       {text.split('').map((char, i) => (
         <motion.span
           key={i}
@@ -147,7 +147,7 @@ export default function Hero() {
       {/* ── Main Content ── */}
       <div className="flex-1 flex items-center relative z-10">
         <div className="section-container w-full pt-20 pb-24">
-          <div className="max-w-2xl lg:max-w-3xl">
+          <div className="max-w-3xl lg:max-w-4xl">
 
             {/* Eyebrow */}
             <motion.div
@@ -169,7 +169,7 @@ export default function Hero() {
                   <KineticWord
                     text="SIDIK"
                     delay={0.4}
-                    className="text-[clamp(2.75rem,12vw,8rem)] text-white"
+                    className="text-[clamp(2.75rem,9.5vw,7.5rem)] text-white"
                   />
                 </div>
                 <div className="overflow-hidden">
@@ -177,7 +177,7 @@ export default function Hero() {
                     text="WALUYA"
                     delay={0.6}
                     outline={true}
-                    className="text-[clamp(2.75rem,12vw,8rem)]"
+                    className="text-[clamp(2.75rem,9.5vw,7.5rem)]"
                   />
                 </div>
               </h1>
