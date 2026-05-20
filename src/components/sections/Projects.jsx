@@ -1,0 +1,401 @@
+import { useState, useRef, useEffect } from 'react'
+import { motion, useInView, AnimatePresence } from 'framer-motion'
+import { X, ExternalLink } from 'lucide-react'
+import { GithubIcon } from '../ui/BrandIcons'
+import { projects } from '../../data/projects'
+
+const FILTERS = ['All', 'Enterprise Application', 'Web Application', 'Company Profile']
+
+/* ── Project gradient per category ── */
+const GRADIENTS = {
+  'Enterprise Application': 'linear-gradient(135deg, #0D1117 0%, #1a0a2e 100%)',
+  'Web Application':        'linear-gradient(135deg, #0A1628 0%, #0a2818 100%)',
+  'Company Profile':        'linear-gradient(135deg, #1A0A0A 0%, #1A1208 100%)',
+}
+
+const ACCENT_COLORS = {
+  'Enterprise Application': '#A78BFA',
+  'Web Application':        '#34D399',
+  'Company Profile':        '#FBBF24',
+}
+
+/* ── Metrics extracted from impact ── */
+const PROJECT_METRICS = {
+  '1': ['8+ Phases Automated', 'Real-time Sync'],
+  '2': ['Full CMS Built', 'Dynamic Admin Panel'],
+  '3': ['Letter Templates Auto-gen', 'Keuangan Transparan'],
+  '4': ['Weekly Schedule PDF Export', 'Realtime Finance Tracking'],
+  '5': ['24/7 Auto Voucher Sales', 'iPaymu Integration'],
+  '6': ['Queue Auto-generation', 'Employee Commission Algo'],
+}
+
+/* ── Case Study Modal ── */
+function Modal({ project, onClose }) {
+  if (!project) return null
+  const accent = ACCENT_COLORS[project.category] || '#00D9A8'
+
+  return (
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
+      className="fixed inset-0 z-50 flex items-start justify-center p-4 md:p-8 overflow-y-auto"
+      onClick={onClose}
+    >
+      {/* Backdrop */}
+      <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
+
+      {/* Modal */}
+      <motion.div
+        initial={{ opacity: 0, y: 32, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 32, scale: 0.97 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+        onClick={e => e.stopPropagation()}
+        className="relative z-10 w-full max-w-2xl bg-[#111111] border border-white/[0.06] rounded-2xl overflow-hidden shadow-2xl my-8"
+      >
+        {/* Accent top bar */}
+        <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
+
+        {/* Header */}
+        <div className="px-7 py-6 flex items-start justify-between gap-4 border-b border-white/[0.04]">
+          <div>
+            <div className="flex items-center gap-2 mb-2">
+              <span className="mono-badge" style={{ color: accent, borderColor: `${accent}30`, backgroundColor: `${accent}10` }}>
+                {project.category}
+              </span>
+              <span className="mono-badge">{project.year}</span>
+            </div>
+            <h2 className="font-display font-700 text-white text-xl">{project.title}</h2>
+            {project.subtitle && (
+              <p className="text-[#52525B] text-sm mt-0.5 font-mono">{project.subtitle}</p>
+            )}
+          </div>
+          <button
+            onClick={onClose}
+            className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-[#52525B] hover:text-white hover:bg-white/[0.06] transition-all shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
+
+        {/* Body */}
+        <div className="px-7 py-6 space-y-6">
+          <p className="text-[#A1A1AA] text-sm leading-relaxed">{project.shortDesc}</p>
+
+          {/* Problem / Solution / Impact blocks */}
+          {[
+            { key: 'problem',  label: '// the problem',  color: '#FBBF24' },
+            { key: 'solution', label: '// the solution', color: '#00D9A8' },
+            { key: 'impact',   label: '// the impact',   color: '#A78BFA' },
+          ].map(({ key, label, color }) => project[key] && (
+            <div key={key}>
+              <span className="font-mono text-[10px] uppercase tracking-widest mb-2 block" style={{ color }}>
+                {label}
+              </span>
+              <p className="text-[#A1A1AA] text-sm leading-relaxed border-l-2 pl-4 py-1"
+                style={{ borderColor: `${color}30` }}>
+                {project[key]}
+              </p>
+            </div>
+          ))}
+
+          {/* Tech pills */}
+          <div>
+            <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-3 block">
+              // tech stack
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {project.tech.map(t => (
+                <span key={t} className="mono-badge">{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="px-7 py-5 border-t border-white/[0.04] flex items-center gap-3">
+          {project.githubUrl && (
+            <a
+              href={project.githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/[0.08] text-[#A1A1AA] text-sm hover:text-white hover:bg-white/[0.03] transition-all"
+            >
+              <GithubIcon className="w-4 h-4" />
+              View Source
+              <ExternalLink className="w-3 h-3 text-[#3F3F46]" />
+            </a>
+          )}
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00D9A8] text-[#0A0A0A] text-sm font-600 hover:bg-[#00F0BC] transition-all"
+            >
+              Live Demo
+              <ExternalLink className="w-3 h-3" />
+            </a>
+          )}
+        </div>
+      </motion.div>
+    </motion.div>
+  )
+}
+
+/* ── Individual Project Card ── */
+function ProjectCard({ project, index, onClick, featured = false }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true, margin: '-80px' })
+  const accent = ACCENT_COLORS[project.category] || '#00D9A8'
+  const metrics = PROJECT_METRICS[project.id] || []
+
+  return (
+    <motion.div
+      ref={ref}
+      initial={{ opacity: 0, y: 24 }}
+      animate={inView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
+      className={featured ? 'col-span-full' : ''}
+    >
+      <div
+        onClick={onClick}
+        className="project-card h-full cursor-pointer group"
+      >
+        {/* Card top: gradient header */}
+        <div
+          className="relative overflow-hidden"
+          style={{
+            background: GRADIENTS[project.category] || '#111111',
+            minHeight: featured ? '200px' : '140px',
+          }}
+        >
+          {/* Dot pattern */}
+          <div className="absolute inset-0 dot-grid opacity-30" />
+
+          {/* Year badge */}
+          <div className="absolute top-4 left-4">
+            <span className="mono-badge">{project.year}</span>
+          </div>
+
+          {/* Featured tag */}
+          {featured && (
+            <div className="absolute top-4 right-4">
+              <span className="mono-badge-accent">Featured</span>
+            </div>
+          )}
+
+          {/* Large project number */}
+          <div
+            className="absolute right-6 bottom-2 font-display font-800 text-[4rem] leading-none select-none pointer-events-none"
+            style={{ color: `${accent}08` }}
+          >
+            {String(index + 1).padStart(2, '0')}
+          </div>
+
+          {/* Hover reveal: "View Case Study" */}
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/30 backdrop-blur-[2px]">
+            <div
+              className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-display font-600 border transition-all duration-200"
+              style={{
+                color: accent,
+                borderColor: `${accent}30`,
+                backgroundColor: `${accent}10`,
+              }}
+            >
+              View Case Study
+              <svg className="w-4 h-4 transition-transform group-hover:translate-x-1 duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        {/* Card body */}
+        <div className={`p-5 ${featured ? 'md:p-6' : ''}`}>
+          <div className="flex items-start justify-between gap-3 mb-2">
+            <div>
+              <div className="flex items-center gap-2 mb-1.5">
+                <span
+                  className="font-mono text-[10px] uppercase tracking-widest"
+                  style={{ color: accent }}
+                >
+                  {project.category}
+                </span>
+              </div>
+              <h3 className="font-display font-700 text-white text-base leading-tight group-hover:text-[#00D9A8] transition-colors duration-200">
+                {project.title}
+              </h3>
+              {project.subtitle && (
+                <p className="font-mono text-[11px] text-[#52525B] mt-0.5">{project.subtitle}</p>
+              )}
+            </div>
+          </div>
+
+          <p className="text-[#52525B] text-sm leading-relaxed mb-4 line-clamp-2">
+            {project.shortDesc}
+          </p>
+
+          {/* Metrics */}
+          {metrics.length > 0 && (
+            <div className="flex flex-wrap gap-2 mb-4">
+              {metrics.map(m => (
+                <span key={m} className="flex items-center gap-1.5 font-mono text-[10px] text-[#3F3F46]">
+                  <span style={{ color: accent }}>↑</span>
+                  {m}
+                </span>
+              ))}
+            </div>
+          )}
+
+          {/* Tech tags */}
+          <div className="flex flex-wrap gap-1.5">
+            {project.tech.slice(0, 4).map(t => (
+              <span key={t} className="mono-badge">{t}</span>
+            ))}
+            {project.tech.length > 4 && (
+              <span className="mono-badge">+{project.tech.length - 4}</span>
+            )}
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
+/* ── Main Projects Section ── */
+export default function Projects() {
+  const [activeFilter, setActiveFilter] = useState('All')
+  const [selectedProject, setSelectedProject] = useState(null)
+  const titleRef = useRef(null)
+  const titleInView = useInView(titleRef, { once: true })
+
+  // Handle hashchange and initial hash for browser back/forward and deep linking
+  useEffect(() => {
+    const handleHashChange = () => {
+      const hash = window.location.hash
+      if (hash.startsWith('#project-')) {
+        const id = hash.replace('#project-', '')
+        const found = projects.find(p => p.id === id)
+        if (found) {
+          setSelectedProject(found)
+        } else {
+          setSelectedProject(null)
+        }
+      } else {
+        setSelectedProject(null)
+      }
+    }
+
+    // Escape key handler
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        handleCloseProject()
+      }
+    }
+
+    window.addEventListener('hashchange', handleHashChange)
+    window.addEventListener('keydown', handleKeyDown)
+    
+    // Call on mount to check if page is loaded with a project hash
+    handleHashChange()
+
+    return () => {
+      window.removeEventListener('hashchange', handleHashChange)
+      window.removeEventListener('keydown', handleKeyDown)
+    }
+  }, [])
+
+  const handleSelectProject = (project) => {
+    if (project) {
+      window.location.hash = `#project-${project.id}`
+    }
+  }
+
+  const handleCloseProject = () => {
+    if (window.location.hash.startsWith('#project-')) {
+      // Clear hash using pushState to avoid jump, and trigger modal close
+      window.history.pushState('', document.title, window.location.pathname + window.location.search)
+      setSelectedProject(null)
+    } else {
+      setSelectedProject(null)
+    }
+  }
+
+  const filtered = activeFilter === 'All'
+    ? projects
+    : projects.filter(p => p.category === activeFilter)
+
+  return (
+    <section id="projects" className="section-padding relative">
+      <div className="section-container">
+
+        {/* ── Section Header ── */}
+        <motion.div
+          ref={titleRef}
+          initial={{ opacity: 0, y: 24 }}
+          animate={titleInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.6 }}
+          className="mb-12"
+        >
+          <p className="section-label mb-4">Case Studies</p>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+            <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-white leading-[1.05] tracking-tight">
+              Featured<br />
+              <span style={{ WebkitTextStroke: '1px #A1A1AA', color: 'transparent' }}>
+                Projects //
+              </span>
+            </h2>
+            <p className="text-[#52525B] text-sm max-w-xs leading-relaxed">
+              Deep dives into the problems I've solved and the systems I've built.
+            </p>
+          </div>
+        </motion.div>
+
+        {/* ── Filter Tabs ── */}
+        <motion.div
+          initial={{ opacity: 0, y: 12 }}
+          animate={titleInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ delay: 0.2, duration: 0.5 }}
+          className="flex flex-wrap items-center gap-1 mb-10 border-b border-white/[0.04] pb-4"
+        >
+          {FILTERS.map(f => (
+            <button
+              key={f}
+              onClick={() => setActiveFilter(f)}
+              className={`filter-tab ${activeFilter === f ? 'active' : ''}`}
+            >
+              {f === 'All' ? 'all' : f.toLowerCase()}
+            </button>
+          ))}
+        </motion.div>
+
+        {/* ── Project Grid ── */}
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+          {filtered.map((project, i) => (
+            <ProjectCard
+              key={project.id}
+              project={project}
+              index={i}
+              featured={i === 0 && activeFilter === 'All'}
+              onClick={() => handleSelectProject(project)}
+            />
+          ))}
+        </div>
+
+      </div>
+
+      {/* ── Modal ── */}
+      <AnimatePresence>
+        {selectedProject && (
+          <Modal
+            project={selectedProject}
+            onClose={handleCloseProject}
+          />
+        )}
+      </AnimatePresence>
+    </section>
+  )
+}
