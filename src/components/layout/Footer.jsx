@@ -131,7 +131,7 @@ export default function Footer() {
         {/* ── Bottom bar ── */}
         <div className="py-5 border-t border-white/[0.04] flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="font-mono text-[11px] text-[#3F3F46]">
-            © {year} Sidik Waluya · Built with React + Vite + Tailwind CSS
+            © {year} Sidik Waluya
           </p>
 
           <button
