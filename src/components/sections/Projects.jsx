@@ -40,21 +40,25 @@ function Modal({ project, onClose }) {
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="fixed inset-0 z-50 flex items-start justify-center p-4 md:p-8 overflow-y-auto"
-      onClick={onClose}
+      className="fixed inset-0 z-50 overflow-y-auto"
     >
       {/* Backdrop */}
-      <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
+      <div 
+        className="fixed inset-0 bg-black/80 backdrop-blur-md" 
+        onClick={onClose}
+      />
 
-      {/* Modal Container with premium expo-out bezier scale & translate transition */}
-      <motion.div
-        initial={{ opacity: 0, y: 32, scale: 0.97 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        exit={{ opacity: 0, y: 32, scale: 0.97 }}
-        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-        onClick={e => e.stopPropagation()}
-        className="relative z-10 w-full max-w-2xl bg-[#111111] border border-white/[0.06] rounded-2xl overflow-hidden shadow-2xl my-8"
-      >
+      {/* Scrollable Centering Wrapper with guaranteed margin/padding respect */}
+      <div className="min-h-full w-full flex items-start justify-center p-4 md:p-12 pointer-events-none">
+        {/* Modal Container with premium expo-out bezier scale & translate transition */}
+        <motion.div
+          initial={{ opacity: 0, y: 32, scale: 0.97 }}
+          animate={{ opacity: 1, y: 0, scale: 1 }}
+          exit={{ opacity: 0, y: 32, scale: 0.97 }}
+          transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+          onClick={e => e.stopPropagation()}
+          className="relative z-10 w-full max-w-2xl bg-[#111111] border border-white/[0.06] rounded-2xl overflow-hidden shadow-2xl pointer-events-auto my-auto"
+        >
         {/* Accent top bar */}
         <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
 
@@ -152,7 +156,8 @@ function Modal({ project, onClose }) {
           )}
         </div>
       </motion.div>
-    </motion.div>
+    </div>
+  </motion.div>
   )
 }
 
