@@ -46,10 +46,12 @@ function Modal({ project, onClose }) {
       {/* Backdrop */}
       <div className="absolute inset-0 bg-black/80 backdrop-blur-md" />
 
-      {/* Modal Container with layoutId shared transition */}
+      {/* Modal Container with premium expo-out bezier scale & translate transition */}
       <motion.div
-        layoutId={`card-container-${project.id}`}
-        transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+        initial={{ opacity: 0, y: 32, scale: 0.97 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 32, scale: 0.97 }}
+        transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
         onClick={e => e.stopPropagation()}
         className="relative z-10 w-full max-w-2xl bg-[#111111] border border-white/[0.06] rounded-2xl overflow-hidden shadow-2xl my-8"
       >
@@ -60,29 +62,23 @@ function Modal({ project, onClose }) {
         <div className="px-7 py-6 flex items-start justify-between gap-4 border-b border-white/[0.04]">
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <motion.span 
-                layoutId={`card-category-${project.id}`}
-                transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+              <span 
                 className="mono-badge" 
                 style={{ color: accent, borderColor: `${accent}30`, backgroundColor: `${accent}10` }}
               >
                 {project.category}
-              </motion.span>
-              <motion.span 
-                layoutId={`card-year-${project.id}`}
-                transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+              </span>
+              <span 
                 className="mono-badge"
               >
                 {project.year}
-              </motion.span>
+              </span>
             </div>
-            <motion.h2 
-              layoutId={`card-title-${project.id}`}
-              transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+            <h2 
               className="font-display font-700 text-white text-xl"
             >
               {project.title}
-            </motion.h2>
+            </h2>
             {project.subtitle && (
               <p className="text-[#52525B] text-sm mt-0.5 font-mono">{project.subtitle}</p>
             )}
@@ -213,9 +209,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
-      <motion.div
-        layoutId={`card-container-${project.id}`}
-        transition={{ type: 'spring', stiffness: 180, damping: 22 }}
+      <div
         onClick={onClick}
         className="project-card h-full cursor-pointer group preserve-3d backface-hidden"
         style={{
@@ -226,8 +220,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
         }}
       >
         {/* Card top: gradient header */}
-        <motion.div
-          layoutId={`card-header-${project.id}`}
+        <div
           className="relative overflow-hidden preserve-3d"
           style={{
             background: GRADIENTS[project.category] || '#111111',
@@ -252,21 +245,17 @@ function ProjectCard({ project, index, onClick, featured = false }) {
           />
 
           {/* Year badge floating in Z-depth */}
-          <motion.div 
-            layoutId={`card-year-container-${project.id}`}
+          <div 
             className="absolute top-4 left-4 z-20"
             style={{
               transform: isHovered ? 'translate3d(0, 0, 15px)' : 'none',
               transition: isHovered ? 'none' : 'transform 0.5s'
             }}
           >
-            <motion.span 
-              layoutId={`card-year-${project.id}`}
-              className="mono-badge"
-            >
+            <span className="mono-badge">
               {project.year}
-            </motion.span>
-          </motion.div>
+            </span>
+          </div>
 
           {/* Featured tag floating in Z-depth */}
           {featured && (
@@ -311,31 +300,24 @@ function ProjectCard({ project, index, onClick, featured = false }) {
               </svg>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Card body */}
         <div className={`p-5 ${featured ? 'md:p-6' : ''} preserve-3d`}>
           <div className="flex items-start justify-between gap-3 mb-2 z-20 relative">
             <div>
-              <motion.div 
-                layoutId={`card-category-container-${project.id}`}
-                className="flex items-center gap-2 mb-1.5"
-              >
-                <motion.span
-                  layoutId={`card-category-${project.id}`}
+              <div className="flex items-center gap-2 mb-1.5">
+                <span
                   className="font-mono text-[10px] uppercase tracking-widest"
                   style={{ color: accent }}
                 >
                   {project.category}
-                </motion.span>
-              </motion.div>
+                </span>
+              </div>
               
-              <motion.h3 
-                layoutId={`card-title-${project.id}`}
-                className="font-display font-700 text-white text-base leading-tight group-hover:text-[#00D9A8] transition-colors duration-200"
-              >
+              <h3 className="font-display font-700 text-white text-base leading-tight group-hover:text-[#00D9A8] transition-colors duration-200">
                 {project.title}
-              </motion.h3>
+              </h3>
               {project.subtitle && (
                 <p className="font-mono text-[11px] text-[#52525B] mt-0.5">{project.subtitle}</p>
               )}
@@ -368,7 +350,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
             )}
           </div>
         </div>
-      </motion.div>
+      </div>
     </motion.div>
   )
 }
