@@ -35,7 +35,7 @@ export default function Experience() {
         </motion.div>
 
         {/* ── Expanding Flex Cards ── */}
-        <div className="w-full flex flex-col md:flex-row items-stretch gap-4 md:h-[520px]">
+        <div className="w-full flex flex-col md:flex-row items-stretch gap-4 md:h-[620px]">
           {experience.map((exp, idx) => {
             const isActive = activeIndex === idx
             const isFirst = idx === 0
@@ -128,7 +128,7 @@ export default function Experience() {
                   </p>
 
                   {/* Achievements List (with custom styled scrollbar) */}
-                  <div className="flex flex-col gap-2.5 mb-6 max-h-[170px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-white/[0.08] scrollbar-track-transparent">
+                  <div className="flex flex-col gap-2.5 mb-6 max-h-[170px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-white/[0.08] scrollbar-track-transparent shrink-0">
                     {exp.achievements.map((ach, i) => (
                       <div key={i} className="flex items-start gap-2.5 text-sm text-[#A1A1AA] leading-snug">
                         <span className="font-mono text-[#00D9A8] text-xs mt-0.5 select-none shrink-0">{'>'}</span>
@@ -138,7 +138,7 @@ export default function Experience() {
                   </div>
 
                   {/* Technologies Badges */}
-                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.05]">
+                  <div className="flex flex-wrap gap-1.5 pt-4 border-t border-white/[0.05] shrink-0">
                     {exp.technologies.map(tech => (
                       <span key={tech} className="mono-badge bg-white/[0.02] border-white/[0.06] hover:border-[#00D9A8]/20 hover:text-[#00D9A8] hover:bg-[#00D9A8]/03 transition-all duration-300">{tech}</span>
                     ))}
