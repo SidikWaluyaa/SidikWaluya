@@ -87,15 +87,17 @@ export default function Experience() {
                 `} />
 
                 {/* ── COLLAPSED STATE LAYOUT ── */}
-                <div className={`flex items-center gap-4 relative z-10 select-none transition-all duration-500 w-full
+                <div className={`flex flex-row md:flex-col items-center gap-4 relative z-10 select-none transition-all duration-500 w-full md:h-full md:justify-between md:py-4
                   ${isActive ? 'opacity-0 pointer-events-none absolute invisible' : 'opacity-100 flex'}
                 `}>
+                  {/* Icon */}
                   <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-[#52525B] group-hover:text-[#00D9A8] transition-colors shrink-0">
                     {icon}
                   </div>
-                  <div className="flex flex-col md:writing-v md:rotate-180 md:my-4 md:items-start gap-1 justify-center shrink-0">
+                  {/* Text rotated from bottom to top using native writing-mode + rotate-180 to prevent clipping */}
+                  <div className="flex flex-col md:flex-row md:writing-v md:rotate-180 gap-1.5 md:gap-2.5 justify-center items-center shrink-0 md:my-20 md:whitespace-nowrap">
                     <span className="font-display font-700 text-white text-base leading-none tracking-wide whitespace-nowrap">{exp.company}</span>
-                    <span className="font-mono text-[9px] text-[#52525B] uppercase tracking-widest leading-none mt-1 md:mt-2.5 whitespace-nowrap">{exp.period}</span>
+                    <span className="font-mono text-[9px] text-[#52525B] uppercase tracking-widest leading-none mt-1 md:mt-2 whitespace-nowrap">{exp.period}</span>
                   </div>
                 </div>
 
