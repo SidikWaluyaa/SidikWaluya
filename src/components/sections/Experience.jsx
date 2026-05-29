@@ -58,10 +58,13 @@ export default function Experience() {
               <div
                 key={exp.id}
                 onClick={() => setActiveIndex(idx)}
-                className={`relative overflow-hidden cursor-pointer pointer-events-auto z-20 transition-all duration-700 ease-[cubic-bezier(0.05,0.61,0.41,0.95)] flex flex-col justify-end p-5 md:p-7 border group rounded-2xl shadow-xl min-h-[110px] md:min-h-0
+                style={{ 
+                  flex: isActive ? 'var(--flex-active)' : 'var(--flex-inactive)'
+                }}
+                className={`relative overflow-hidden cursor-pointer pointer-events-auto z-20 transition-all duration-700 ease-[cubic-bezier(0.05,0.61,0.41,0.95)] flex flex-col justify-end p-5 md:p-7 border bg-[#111] group rounded-2xl shadow-xl min-h-[110px] md:min-h-0
                   ${isActive 
-                    ? 'card-flex-active border-[#00D9A8]/20 bg-black/10' 
-                    : 'card-flex-inactive border-white/[0.04] bg-[#111] hover:border-white/[0.1] hover:bg-[#141414]'
+                    ? 'border-[#00D9A8]/20 bg-black/10' 
+                    : 'border-white/[0.04] bg-[#111] hover:border-white/[0.1] hover:bg-[#141414]'
                   }
                 `}
               >
@@ -91,8 +94,8 @@ export default function Experience() {
                   <div className="w-10 h-10 rounded-xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-[#52525B] group-hover:text-[#00D9A8] transition-colors shrink-0">
                     {icon}
                   </div>
-                  {/* Text oriented vertically using native writing-mode (flowing from top to bottom) to prevent clipping */}
-                  <div className="flex flex-col md:flex-row md:writing-v gap-1.5 md:gap-2.5 justify-center items-center shrink-0 md:my-20 md:whitespace-nowrap">
+                  {/* Text rotated -90deg and positioned absolutely on desktop to prevent browser overflow clipping */}
+                  <div className="flex flex-col gap-1.5 justify-center items-center shrink-0 md:absolute md:top-[50%] md:left-[50%] md:-translate-x-1/2 md:-translate-y-1/2 md:-rotate-90 md:origin-center md:whitespace-nowrap md:w-[300px] md:my-0">
                     <span className="font-display font-700 text-white text-base leading-none tracking-wide whitespace-nowrap">{exp.company}</span>
                     <span className="font-mono text-[9px] text-[#52525B] uppercase tracking-widest leading-none mt-1 md:mt-2 whitespace-nowrap">{exp.period}</span>
                   </div>
