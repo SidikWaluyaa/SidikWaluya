@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import { profile } from '../../data/profile'
 import { projects } from '../../data/projects'
+import { MagicBentoGrid, MagicBentoCard } from '../ui/MagicBento'
 
 /* ── Fade-up wrapper ── */
 function FadeUp({ children, delay = 0, className = '' }) {
@@ -33,21 +34,31 @@ function JumboStat({ value, label, delay = 0 }) {
       initial={{ opacity: 0, y: 20 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="bento-card p-5 sm:p-6 flex flex-col justify-between min-h-[140px] relative overflow-hidden group"
     >
-      {/* Background accent */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-[#00D9A8]/0 via-[#00D9A8]/20 to-[#00D9A8]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-
-      <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest">{label}</span>
-      <span
-        className={`font-display font-800 text-white leading-none tracking-tight ${
-          isLong ? 'text-[clamp(2.25rem,5.5vw,3.5rem)]' : 'text-[clamp(3rem,7vw,5rem)]'
-        }`}
-        style={{ WebkitTextStroke: '0px' }}
+      <MagicBentoCard
+        enableStars={true}
+        enableBorderGlow={true}
+        enableTilt={true}
+        clickEffect={true}
+        enableMagnetism={true}
+        particleCount={8}
+        glowColor="0, 217, 168"
+        className="bento-card p-5 sm:p-6 flex flex-col justify-between min-h-[140px] relative overflow-hidden group"
       >
-        {value}
-        <span className="text-[#00D9A8]">.</span>
-      </span>
+        {/* Background accent */}
+        <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-[#00D9A8]/0 via-[#00D9A8]/20 to-[#00D9A8]/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+
+        <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest">{label}</span>
+        <span
+          className={`font-display font-800 text-white leading-none tracking-tight ${
+            isLong ? 'text-[clamp(2.25rem,5.5vw,3.5rem)]' : 'text-[clamp(3rem,7vw,5rem)]'
+          }`}
+          style={{ WebkitTextStroke: '0px' }}
+        >
+          {value}
+          <span className="text-[#00D9A8]">.</span>
+        </span>
+      </MagicBentoCard>
     </motion.div>
   )
 }
@@ -95,8 +106,14 @@ export default function About() {
           </h2>
         </motion.div>
 
-        {/* ── Bento Grid ── */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* ── Bento Grid with MagicBento spotlight ── */}
+        <MagicBentoGrid
+          enableSpotlight={true}
+          enableBorderGlow={true}
+          spotlightRadius={350}
+          glowColor="0, 217, 168"
+          className="grid grid-cols-1 lg:grid-cols-12 gap-4"
+        >
 
           {/* ── Jumbo Stats (top row) ── */}
           <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -107,7 +124,16 @@ export default function About() {
 
           {/* ── Education Card ── */}
           <FadeUp delay={0.2} className="lg:col-span-4">
-            <div className="bento-card p-6 h-full min-h-[140px] flex flex-col justify-between relative overflow-hidden">
+            <MagicBentoCard
+              enableStars={true}
+              enableBorderGlow={true}
+              enableTilt={true}
+              clickEffect={true}
+              enableMagnetism={true}
+              particleCount={10}
+              glowColor="0, 217, 168"
+              className="bento-card p-6 h-full min-h-[140px] flex flex-col justify-between relative overflow-hidden"
+            >
               <div className="flex items-center justify-between mb-4">
                 <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest">Education</span>
                 <span className="mono-badge">2022–2025</span>
@@ -120,12 +146,20 @@ export default function About() {
               <div className="absolute bottom-3 right-3 font-mono text-[8px] text-[#1A1A1A] select-none">
                 GPA_3.70/4.00
               </div>
-            </div>
+            </MagicBentoCard>
           </FadeUp>
 
           {/* ── Bio Card (full width) ── */}
           <FadeUp delay={0.3} className="lg:col-span-8">
-            <div className="bento-card p-7 h-full relative overflow-hidden border-l-2 border-l-[#00D9A8]/30">
+            <MagicBentoCard
+              enableStars={false}
+              enableBorderGlow={true}
+              enableTilt={false}
+              clickEffect={true}
+              enableMagnetism={false}
+              glowColor="0, 217, 168"
+              className="bento-card p-7 h-full relative overflow-hidden border-l-2 border-l-[#00D9A8]/30"
+            >
               {/* Noise texture */}
               <div className="absolute inset-0 opacity-[0.02]"
                 style={{
@@ -147,12 +181,21 @@ export default function About() {
                   </div>
                 </div>
               </div>
-            </div>
+            </MagicBentoCard>
           </FadeUp>
 
           {/* ── Soft Skills Card ── */}
           <FadeUp delay={0.4} className="lg:col-span-4">
-            <div className="bento-card p-6 h-full">
+            <MagicBentoCard
+              enableStars={true}
+              enableBorderGlow={true}
+              enableTilt={true}
+              clickEffect={true}
+              enableMagnetism={true}
+              particleCount={6}
+              glowColor="0, 217, 168"
+              className="bento-card p-6 h-full"
+            >
               <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-5 block">
                 // mindset
               </span>
@@ -161,12 +204,20 @@ export default function About() {
                   <SkillTag key={skill} skill={skill} delay={0.5 + i * 0.06} />
                 ))}
               </div>
-            </div>
+            </MagicBentoCard>
           </FadeUp>
 
           {/* ── Photo Card ── */}
           <FadeUp delay={0.2} className="lg:col-span-4">
-            <div className="bento-card h-full min-h-[300px] overflow-hidden relative group">
+            <MagicBentoCard
+              enableStars={false}
+              enableBorderGlow={true}
+              enableTilt={true}
+              clickEffect={false}
+              enableMagnetism={true}
+              glowColor="0, 217, 168"
+              className="bento-card h-full min-h-[300px] overflow-hidden relative group"
+            >
               <img
                 src="/2.webp"
                 alt="About Sidik Waluya"
@@ -185,12 +236,21 @@ export default function About() {
                 <div className="corner-bracket corner-tl" />
                 <div className="corner-bracket corner-br" />
               </div>
-            </div>
+            </MagicBentoCard>
           </FadeUp>
 
           {/* ── Currently working ── */}
           <FadeUp delay={0.5} className="lg:col-span-8">
-            <div className="bento-card p-6">
+            <MagicBentoCard
+              enableStars={true}
+              enableBorderGlow={true}
+              enableTilt={false}
+              clickEffect={true}
+              enableMagnetism={true}
+              particleCount={10}
+              glowColor="0, 217, 168"
+              className="bento-card p-6"
+            >
               <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-4 block">
                 // currently
               </span>
@@ -211,10 +271,10 @@ export default function About() {
                   </p>
                 </div>
               </div>
-            </div>
+            </MagicBentoCard>
           </FadeUp>
 
-        </div>
+        </MagicBentoGrid>
       </div>
     </section>
   )
