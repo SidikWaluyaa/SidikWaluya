@@ -204,14 +204,14 @@ function ProjectCard({ project, index, onClick, featured = false }) {
       initial={{ opacity: 0, y: 24 }}
       animate={inView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.6, delay: index * 0.08, ease: [0.16, 1, 0.3, 1] }}
-      className={`${featured ? 'col-span-full' : ''} preserve-3d`}
+      className={`${featured ? 'col-span-full' : ''} preserve-3d cursor-pointer`}
+      onClick={onClick}
       onMouseMove={handleMouseMove}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
     >
       <div
-        onClick={onClick}
-        className="project-card h-full cursor-pointer group preserve-3d backface-hidden"
+        className="project-card h-full group preserve-3d backface-hidden"
         style={{
           transform: isHovered 
             ? `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.02, 1.02, 1.02)` 
@@ -400,17 +400,23 @@ export default function Projects() {
 
   const handleSelectProject = (project) => {
     if (project) {
-      window.location.hash = `#project-${project.id}`
+      setSelectedProject(project)
+      try {
+        window.location.hash = `#project-${project.id}`
+      } catch (e) {
+        console.warn('Hash navigation is blocked in this environment', e)
+      }
     }
   }
 
   const handleCloseProject = () => {
-    if (window.location.hash.startsWith('#project-')) {
-      // Clear hash using pushState to avoid jump, and trigger modal close
-      window.history.pushState('', document.title, window.location.pathname + window.location.search)
-      setSelectedProject(null)
-    } else {
-      setSelectedProject(null)
+    setSelectedProject(null)
+    try {
+      if (window.location.hash && window.location.hash.startsWith('#project-')) {
+        window.history.pushState('', document.title, window.location.pathname + window.location.search)
+      }
+    } catch (e) {
+      console.warn('History pushState is blocked in this environment', e)
     }
   }
 
