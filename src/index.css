@@ -436,4 +436,20 @@
   .animate-blink { animation: blink 1s step-end infinite; }
   .animate-float { animation: float 6s ease-in-out infinite; }
   .animate-mint-pulse { animation: mint-pulse 2s ease-in-out infinite; }
+
+  /* ── Responsive Expanding Card Flex Utilities ── */
+  .card-flex-inactive {
+    flex: 1 1 auto;
+  }
+  .card-flex-active {
+    flex: 1 1 auto;
+  }
+  @media (min-width: 768px) {
+    .card-flex-inactive {
+      flex: 1 1 0%;
+    }
+    .card-flex-active {
+      flex: 6 1 0%;
+    }
+  }
 }

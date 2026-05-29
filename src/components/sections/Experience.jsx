@@ -58,13 +58,10 @@ export default function Experience() {
               <div
                 key={exp.id}
                 onClick={() => setActiveIndex(idx)}
-                style={{ 
-                  flex: isActive ? '6 1 0%' : '1 1 0%'
-                }}
-                className={`relative overflow-hidden cursor-pointer pointer-events-auto z-20 transition-all duration-700 ease-[cubic-bezier(0.05,0.61,0.41,0.95)] flex flex-col justify-end p-5 md:p-7 border bg-[#111] group rounded-2xl shadow-xl min-h-[110px] md:min-h-0
+                className={`relative overflow-hidden cursor-pointer pointer-events-auto z-20 transition-all duration-700 ease-[cubic-bezier(0.05,0.61,0.41,0.95)] flex flex-col justify-end p-5 md:p-7 border group rounded-2xl shadow-xl min-h-[110px] md:min-h-0
                   ${isActive 
-                    ? 'border-[#00D9A8]/20 bg-black/10' 
-                    : 'border-white/[0.04] bg-[#111] hover:border-white/[0.1] hover:bg-[#141414]'
+                    ? 'card-flex-active border-[#00D9A8]/20 bg-black/10' 
+                    : 'card-flex-inactive border-white/[0.04] bg-[#111] hover:border-white/[0.1] hover:bg-[#141414]'
                   }
                 `}
               >
