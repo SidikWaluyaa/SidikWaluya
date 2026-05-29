@@ -447,4 +447,12 @@
   .animate-blink { animation: blink 1s step-end infinite; }
   .animate-float { animation: float 6s ease-in-out infinite; }
   .animate-mint-pulse { animation: mint-pulse 2s ease-in-out infinite; }
+  
+  /* ── 3D Layout Utilities ── */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+  .backface-hidden {
+    backface-visibility: hidden;
+  }
 }
