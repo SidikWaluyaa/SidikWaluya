@@ -1,4 +1,4 @@
-import { Building2, Map, BookOpen, Wifi, Database, Bike } from 'lucide-react'
+import { Building2, Map, BookOpen, Wifi, Database, Bike, ShoppingCart } from 'lucide-react'
 
 export const projects = [
   {
@@ -96,5 +96,21 @@ export const projects = [
     featured: true,
     year: '2024',
     icon: Bike,
+  },
+  {
+    id: '7',
+    title: 'Laf Project Smart POS',
+    subtitle: 'Point of Sales & Recommendation Engine',
+    category: 'Web Application',
+    shortDesc: 'Aplikasi Point of Sales (POS) cerdas dan manajemen inventaris ritel terintegrasi dengan Data Mining Engine menggunakan Algoritma FP-Growth untuk merekomendasikan paket produk bundling secara real-time.',
+    problem: 'Tumpukan data transaksi kasir ritel historis hanya mengendap sebagai arsip digital pasif. Penentuan strategi bundling promosi produk masih dilakukan secara manual dan subjektif berdasarkan intuisi, sehingga memicu risiko dead stock (penumpukan produk lambat laku) dan inefisiensi biaya pemasaran.',
+    solution: 'Mengembangkan sistem Smart POS berbasis Laravel 12.x, Tailwind CSS v4.0, dan Alpine.js yang mengintegrasikan algoritma FP-Growth custom (Frequent Pattern Growth) secara mandiri. Sistem memotong scanning database menjadi hanya dua kali dengan memampatkan riwayat belanja konsumen ke dalam struktur prefix tree (FP-Tree), guna mendeteksi pola asosiasi belanja (Market Basket Analysis) secara real-time.',
+    impact: 'Menyediakan rekomendasi bundling promo (cross-selling) presisi tinggi untuk mendongkrak Average Order Value, mempercepat likuidasi dead stock dengan memadukannya bersama produk fast-moving, serta meningkatkan inventory turnover dan efisiensi alokasi budget marketing.',
+    tech: ['Laravel 12', 'Tailwind CSS v4', 'Alpine.js', 'MySQL', 'FP-Growth Engine', 'Data Mining'],
+    githubUrl: 'https://github.com/SidikWaluyaa/Laf-Project.git',
+    liveUrl: '',
+    featured: true,
+    year: '2025',
+    icon: ShoppingCart,
   }
 ]

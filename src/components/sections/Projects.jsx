@@ -27,6 +27,7 @@ const PROJECT_METRICS = {
   '4': ['Weekly Schedule PDF Export', 'Realtime Finance Tracking'],
   '5': ['24/7 Auto Voucher Sales', 'iPaymu Integration'],
   '6': ['Queue Auto-generation', 'Employee Commission Algo'],
+  '7': ['FP-Growth Mining Engine', 'Market Basket Analysis'],
 }
 
 /* ── Case Study Modal ── */
