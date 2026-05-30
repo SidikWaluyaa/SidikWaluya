@@ -21,7 +21,7 @@ const ACCENT_COLORS = {
 
 /* ── Metrics extracted from impact ── */
 const PROJECT_METRICS = {
-  '1': ['8+ Phases Automated', 'Real-time Sync'],
+  '1': ['Real-time API Sync', 'Mass Payment Upsert'],
   '2': ['Full CMS Built', 'Dynamic Admin Panel'],
   '3': ['Letter Templates Auto-gen', 'Keuangan Transparan'],
   '4': ['Weekly Schedule PDF Export', 'Realtime Finance Tracking'],
