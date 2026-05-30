@@ -3,7 +3,7 @@ import { Building2, Map, BookOpen, Wifi, Database, Bike } from 'lucide-react'
 export const projects = [
   {
     id: '1',
-    title: 'InsightSW ERP',
+    title: 'Algoritma Shoe Workshop',
     subtitle: 'Enterprise ERP & Operational Analytics Platform',
     category: 'Enterprise Application',
     shortDesc: 'Platform ERP dan Analisis Operasional skala enterprise untuk Shoe Workshop, mengintegrasikan alur kerja Meta Ads marketing, CRM CS Sleekflow, logistik gudang, kapasitas workshop, hingga rekonsiliasi keuangan otomatis.',
