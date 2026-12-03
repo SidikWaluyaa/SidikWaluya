@@ -17,10 +17,10 @@ export default function ScrollProgress() {
   return (
     <div className="fixed top-0 left-0 right-0 z-[60] h-px bg-transparent pointer-events-none">
       <div
-        className="h-full bg-[#00D9A8] transition-none"
+        className="h-full bg-[#047857] transition-none"
         style={{
           width: `${progress}%`,
-          boxShadow: '0 0 8px rgba(0,217,168,0.5)',
+          boxShadow: '0 0 8px rgba(4,120,87,0.5)',
         }}
       />
     </div>

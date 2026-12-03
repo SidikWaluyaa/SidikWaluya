@@ -8,15 +8,15 @@ const FILTERS = ['All', 'Enterprise Application', 'Web Application', 'Company Pr
 
 /* ── Project gradient per category ── */
 const GRADIENTS = {
-  'Enterprise Application': 'linear-gradient(135deg, #0D1117 0%, #1a0a2e 100%)',
-  'Web Application':        'linear-gradient(135deg, #0A1628 0%, #0a2818 100%)',
-  'Company Profile':        'linear-gradient(135deg, #1A0A0A 0%, #1A1208 100%)',
+  'Enterprise Application': 'linear-gradient(135deg, #F5F3FF 0%, #DDD6FE 100%)',
+  'Web Application':        'linear-gradient(135deg, #ECFDF5 0%, #A7F3D0 100%)',
+  'Company Profile':        'linear-gradient(135deg, #FFFBEB 0%, #FDE68A 100%)',
 }
 
 const ACCENT_COLORS = {
-  'Enterprise Application': '#A78BFA',
-  'Web Application':        '#34D399',
-  'Company Profile':        '#FBBF24',
+  'Enterprise Application': '#6D28D9',
+  'Web Application':        '#0F766E',
+  'Company Profile':        '#B45309',
 }
 
 /* ── Metrics extracted from impact ── */
@@ -33,7 +33,7 @@ const PROJECT_METRICS = {
 /* ── Case Study Modal ── */
 function Modal({ project, onClose }) {
   if (!project) return null
-  const accent = ACCENT_COLORS[project.category] || '#00D9A8'
+  const accent = ACCENT_COLORS[project.category] || '#047857'
 
   return (
     <motion.div
@@ -45,7 +45,7 @@ function Modal({ project, onClose }) {
     >
       {/* Backdrop */}
       <div 
-        className="fixed inset-0 bg-black/80 backdrop-blur-md" 
+        className="fixed inset-0 bg-[#10201B]/50 backdrop-blur-md" 
         onClick={onClose}
       />
 
@@ -58,13 +58,13 @@ function Modal({ project, onClose }) {
           exit={{ opacity: 0, y: 32, scale: 0.97 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
           onClick={e => e.stopPropagation()}
-          className="relative z-10 w-full max-w-2xl bg-[#111111] border border-white/[0.06] rounded-2xl overflow-hidden shadow-2xl pointer-events-auto my-auto"
+          className="relative z-10 w-full max-w-2xl bg-[#FFFFFF] border border-[#10201B]/[0.10] rounded-2xl overflow-hidden shadow-2xl pointer-events-auto my-auto"
         >
         {/* Accent top bar */}
         <div className="h-px w-full" style={{ background: `linear-gradient(90deg, transparent, ${accent}, transparent)` }} />
 
         {/* Header */}
-        <div className="px-7 py-6 flex items-start justify-between gap-4 border-b border-white/[0.04]">
+        <div className="px-7 py-6 flex items-start justify-between gap-4 border-b border-[#10201B]/[0.10]">
           <div>
             <div className="flex items-center gap-2 mb-2">
               <span 
@@ -80,17 +80,17 @@ function Modal({ project, onClose }) {
               </span>
             </div>
             <h2 
-              className="font-display font-700 text-white text-xl"
+              className="font-display font-700 text-[#10201B] text-xl"
             >
               {project.title}
             </h2>
             {project.subtitle && (
-              <p className="text-[#52525B] text-sm mt-0.5 font-mono">{project.subtitle}</p>
+              <p className="text-[#5B6470] text-sm mt-0.5 font-mono">{project.subtitle}</p>
             )}
           </div>
           <button
             onClick={onClose}
-            className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.06] flex items-center justify-center text-[#52525B] hover:text-white hover:bg-white/[0.06] transition-all shrink-0"
+            className="w-8 h-8 rounded-lg bg-[#10201B]/[0.03] border border-[#10201B]/[0.10] flex items-center justify-center text-[#5B6470] hover:text-[#10201B] hover:bg-[#10201B]/[0.10] transition-all shrink-0"
           >
             <X className="w-4 h-4" />
           </button>
@@ -98,19 +98,19 @@ function Modal({ project, onClose }) {
 
         {/* Body */}
         <div className="px-7 py-6 space-y-6">
-          <p className="text-[#A1A1AA] text-sm leading-relaxed">{project.shortDesc}</p>
+          <p className="text-[#4B5563] text-sm leading-relaxed">{project.shortDesc}</p>
 
           {/* Problem / Solution / Impact blocks */}
           {[
-            { key: 'problem',  label: '// the problem',  color: '#FBBF24' },
-            { key: 'solution', label: '// the solution', color: '#00D9A8' },
-            { key: 'impact',   label: '// the impact',   color: '#A78BFA' },
+            { key: 'problem',  label: '// the problem',  color: '#B45309' },
+            { key: 'solution', label: '// the solution', color: '#047857' },
+            { key: 'impact',   label: '// the impact',   color: '#6D28D9' },
           ].map(({ key, label, color }) => project[key] && (
             <div key={key}>
               <span className="font-mono text-[10px] uppercase tracking-widest mb-2 block" style={{ color }}>
                 {label}
               </span>
-              <p className="text-[#A1A1AA] text-sm leading-relaxed border-l-2 pl-4 py-1"
+              <p className="text-[#4B5563] text-sm leading-relaxed border-l-2 pl-4 py-1"
                 style={{ borderColor: `${color}30` }}>
                 {project[key]}
               </p>
@@ -119,7 +119,7 @@ function Modal({ project, onClose }) {
 
           {/* Tech pills */}
           <div>
-            <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-3 block">
+            <span className="font-mono text-[10px] text-[#5B6470] uppercase tracking-widest mb-3 block">
               // tech stack
             </span>
             <div className="flex flex-wrap gap-2">
@@ -131,17 +131,17 @@ function Modal({ project, onClose }) {
         </div>
 
         {/* Footer */}
-        <div className="px-7 py-5 border-t border-white/[0.04] flex items-center gap-3">
+        <div className="px-7 py-5 border-t border-[#10201B]/[0.10] flex items-center gap-3">
           {project.githubUrl && (
             <a
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-white/[0.08] text-[#A1A1AA] text-sm hover:text-white hover:bg-white/[0.03] transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg border border-[#10201B]/[0.10] text-[#4B5563] text-sm hover:text-[#10201B] hover:bg-[#10201B]/[0.03] transition-all"
             >
               <GithubIcon className="w-4 h-4" />
               View Source
-              <ExternalLink className="w-3 h-3 text-[#3F3F46]" />
+              <ExternalLink className="w-3 h-3 text-[#6B7280]" />
             </a>
           )}
           {project.liveUrl && (
@@ -149,7 +149,7 @@ function Modal({ project, onClose }) {
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#00D9A8] text-[#0A0A0A] text-sm font-600 hover:bg-[#00F0BC] transition-all"
+              className="flex items-center gap-2 px-4 py-2 rounded-lg bg-[#047857] text-white text-sm font-600 hover:bg-[#065F46] transition-all"
             >
               Live Demo
               <ExternalLink className="w-3 h-3" />
@@ -166,7 +166,7 @@ function Modal({ project, onClose }) {
 function ProjectCard({ project, index, onClick, featured = false }) {
   const ref = useRef(null)
   const inView = useInView(ref, { once: true, margin: '-80px' })
-  const accent = ACCENT_COLORS[project.category] || '#00D9A8'
+  const accent = ACCENT_COLORS[project.category] || '#047857'
   const metrics = PROJECT_METRICS[project.id] || []
 
   // 3D Parallax Tilt & Specular Reflection State
@@ -229,7 +229,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
         <div
           className="relative overflow-hidden preserve-3d"
           style={{
-            background: GRADIENTS[project.category] || '#111111',
+            background: GRADIENTS[project.category] || '#FFFFFF',
             minHeight: featured ? '200px' : '140px',
           }}
         >
@@ -246,7 +246,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
           <div 
             className="pointer-events-none absolute inset-0 z-10 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
             style={{
-              background: `radial-gradient(circle at ${mouseX}% ${mouseY}%, rgba(255, 255, 255, 0.08), transparent 60%)`
+              background: `radial-gradient(circle at ${mouseX}% ${mouseY}%, rgba(16,32,27,0.10), transparent 60%)`
             }}
           />
 
@@ -280,7 +280,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
           <div
             className="absolute right-6 bottom-2 font-display font-800 text-[4rem] leading-none select-none pointer-events-none z-0"
             style={{ 
-              color: `${accent}08`,
+              color: `${accent}26`,
               transform: isHovered ? `translate3d(${-rotateY * 0.6}px, ${rotateX * 0.6}px, -12px)` : 'none',
               transition: isHovered ? 'none' : 'transform 0.5s'
             }}
@@ -289,7 +289,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
           </div>
 
           {/* Hover reveal: "View Case Study" */}
-          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-black/35 backdrop-blur-[2px] z-10">
+          <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 bg-white/60 backdrop-blur-[2px] z-10">
             <div
               className="flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-display font-600 border transition-all duration-200"
               style={{
@@ -321,16 +321,16 @@ function ProjectCard({ project, index, onClick, featured = false }) {
                 </span>
               </div>
               
-              <h3 className="font-display font-700 text-white text-base leading-tight group-hover:text-[#00D9A8] transition-colors duration-200">
+              <h3 className="font-display font-700 text-[#10201B] text-base leading-tight group-hover:text-[#047857] transition-colors duration-200">
                 {project.title}
               </h3>
               {project.subtitle && (
-                <p className="font-mono text-[11px] text-[#52525B] mt-0.5">{project.subtitle}</p>
+                <p className="font-mono text-[11px] text-[#5B6470] mt-0.5">{project.subtitle}</p>
               )}
             </div>
           </div>
 
-          <p className="text-[#52525B] text-sm leading-relaxed mb-4 line-clamp-2">
+          <p className="text-[#5B6470] text-sm leading-relaxed mb-4 line-clamp-2">
             {project.shortDesc}
           </p>
 
@@ -338,7 +338,7 @@ function ProjectCard({ project, index, onClick, featured = false }) {
           {metrics.length > 0 && (
             <div className="flex flex-wrap gap-2 mb-4">
               {metrics.map(m => (
-                <span key={m} className="flex items-center gap-1.5 font-mono text-[10px] text-[#3F3F46]">
+                <span key={m} className="flex items-center gap-1.5 font-mono text-[10px] text-[#6B7280]">
                   <span style={{ color: accent }}>↑</span>
                   {m}
                 </span>
@@ -444,13 +444,13 @@ export default function Projects() {
         >
           <p className="section-label mb-4">Case Studies</p>
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
-            <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-white leading-[1.05] tracking-tight">
+            <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-[#10201B] leading-[1.05] tracking-tight">
               Featured<br />
-              <span style={{ WebkitTextStroke: '1px #A1A1AA', color: 'transparent' }}>
+              <span style={{ WebkitTextStroke: '1px #4B5563', color: 'transparent' }}>
                 Projects //
               </span>
             </h2>
-            <p className="text-[#52525B] text-sm max-w-xs leading-relaxed">
+            <p className="text-[#5B6470] text-sm max-w-xs leading-relaxed">
               Deep dives into the problems I've solved and the systems I've built.
             </p>
           </div>
@@ -461,7 +461,7 @@ export default function Projects() {
           initial={{ opacity: 0, y: 12 }}
           animate={titleInView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2, duration: 0.5 }}
-          className="flex flex-wrap items-center gap-1 mb-10 border-b border-white/[0.04] pb-4"
+          className="flex flex-wrap items-center gap-1 mb-10 border-b border-[#10201B]/[0.10] pb-4"
         >
           {FILTERS.map(f => (
             <button

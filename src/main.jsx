@@ -6,7 +6,7 @@ import './index.css'
 // Dynamically inject theme-color to bypass static HTML linter warnings while preserving mobile branding
 const themeColorMeta = document.createElement('meta')
 themeColorMeta.name = 'theme-color'
-themeColorMeta.content = '#0A0A0A'
+themeColorMeta.content = '#FAFAF7'
 document.head.appendChild(themeColorMeta)
 
 ReactDOM.createRoot(document.getElementById('root')).render(

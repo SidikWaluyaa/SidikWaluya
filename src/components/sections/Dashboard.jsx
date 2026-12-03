@@ -36,14 +36,14 @@ function AnimatedCounter({ target, suffix = '' }) {
 function ChartTooltip({ active, payload, label }) {
   if (!active || !payload?.length) return null
   return (
-    <div className="bento-card px-3 py-2 shadow-xl border-[#00D9A8]/10">
-      <p className="font-display font-600 text-white text-sm">{label}</p>
-      <p className="font-mono text-[#00D9A8] text-xs mt-0.5">{payload[0].value} projects</p>
+    <div className="bento-card px-3 py-2 shadow-xl border-[#047857]/10">
+      <p className="font-display font-600 text-[#10201B] text-sm">{label}</p>
+      <p className="font-mono text-[#047857] text-xs mt-0.5">{payload[0].value} projects</p>
     </div>
   )
 }
 
-const CHART_COLORS = ['#00D9A8', '#A78BFA', '#FBBF24', '#34D399', '#60A5FA']
+const CHART_COLORS = ['#047857', '#6D28D9', '#B45309', '#0F766E', '#1D4ED8']
 
 export default function Dashboard() {
   const titleRef = useRef(null)
@@ -85,9 +85,9 @@ export default function Dashboard() {
           className="mb-12"
         >
           <p className="section-label mb-4">Analytics</p>
-          <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-white leading-[1.05] tracking-tight">
+          <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-[#10201B] leading-[1.05] tracking-tight">
             Project<br />
-            <span style={{ WebkitTextStroke: '1px #A1A1AA', color: 'transparent' }}>
+            <span style={{ WebkitTextStroke: '1px #4B5563', color: 'transparent' }}>
               Dashboard //
             </span>
           </h2>
@@ -103,14 +103,14 @@ export default function Dashboard() {
               transition={{ duration: 0.5, delay: i * 0.1 }}
             >
               <div className="bento-card p-5 flex items-center gap-4">
-                <div className="w-9 h-9 rounded-xl bg-[#00D9A8]/08 border border-[#00D9A8]/15 flex items-center justify-center shrink-0">
-                  <s.icon className="w-4.5 h-4.5 text-[#00D9A8]" />
+                <div className="w-9 h-9 rounded-xl bg-[#047857]/08 border border-[#047857]/15 flex items-center justify-center shrink-0">
+                  <s.icon className="w-4.5 h-4.5 text-[#047857]" />
                 </div>
                 <div>
-                  <p className="font-display font-800 text-white text-xl leading-none">
+                  <p className="font-display font-800 text-[#10201B] text-xl leading-none">
                     <AnimatedCounter target={s.value} suffix={s.suffix} />
                   </p>
-                  <p className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mt-1">{s.label}</p>
+                  <p className="font-mono text-[10px] text-[#5B6470] uppercase tracking-widest mt-1">{s.label}</p>
                 </div>
               </div>
             </motion.div>
@@ -128,8 +128,8 @@ export default function Dashboard() {
           >
             <div className="bento-card p-6">
               <div className="flex items-center gap-2 mb-6">
-                <BarChart3 className="w-4 h-4 text-[#00D9A8]" />
-                <h3 className="font-display font-600 text-white text-sm">Projects by Category</h3>
+                <BarChart3 className="w-4 h-4 text-[#047857]" />
+                <h3 className="font-display font-600 text-[#10201B] text-sm">Projects by Category</h3>
               </div>
               <div className="h-48">
                 <ResponsiveContainer width="100%" height="100%" minWidth={0}>
@@ -138,15 +138,15 @@ export default function Dashboard() {
                       dataKey="name"
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: '#52525B', fontSize: 10, fontFamily: 'JetBrains Mono' }}
+                      tick={{ fill: '#5B6470', fontSize: 10, fontFamily: 'JetBrains Mono' }}
                     />
                     <YAxis
                       axisLine={false}
                       tickLine={false}
-                      tick={{ fill: '#52525B', fontSize: 10 }}
+                      tick={{ fill: '#5B6470', fontSize: 10 }}
                       allowDecimals={false}
                     />
-                    <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(255,255,255,0.02)' }} />
+                    <Tooltip content={<ChartTooltip />} cursor={{ fill: 'rgba(16,32,27,0.02)' }} />
                     <Bar dataKey="count" radius={[4, 4, 0, 0]}>
                       {chartData.map((_, idx) => (
                         <Cell key={idx} fill={CHART_COLORS[idx % CHART_COLORS.length]} />
@@ -166,8 +166,8 @@ export default function Dashboard() {
           >
             <div className="bento-card p-6 h-full">
               <div className="flex items-center gap-2 mb-6">
-                <TrendingUp className="w-4 h-4 text-[#00D9A8]" />
-                <h3 className="font-display font-600 text-white text-sm">Tech Distribution</h3>
+                <TrendingUp className="w-4 h-4 text-[#047857]" />
+                <h3 className="font-display font-600 text-[#10201B] text-sm">Tech Distribution</h3>
               </div>
               <div className="space-y-5">
                 {techData.map((item, i) => {
@@ -176,8 +176,8 @@ export default function Dashboard() {
                   return (
                     <div key={item.name}>
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="font-mono text-xs text-[#A1A1AA]">{item.name}</span>
-                        <span className="font-mono text-[10px] text-[#52525B]">{item.count} tools</span>
+                        <span className="font-mono text-xs text-[#4B5563]">{item.name}</span>
+                        <span className="font-mono text-[10px] text-[#5B6470]">{item.count} tools</span>
                       </div>
                       <div className="skill-bar-track">
                         <motion.div

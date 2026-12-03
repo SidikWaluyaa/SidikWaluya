@@ -14,14 +14,14 @@ function SkillBar({ tech, delay = 0, isVisible }) {
       initial={{ opacity: 0, y: 12 }}
       animate={isVisible ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay, ease: [0.16, 1, 0.3, 1] }}
-      className="group flex items-center gap-4 py-3.5 border-b border-white/[0.04] last:border-0"
+      className="group flex items-center gap-4 py-3.5 border-b border-[#10201B]/[0.10] last:border-0"
     >
       {/* Icon + Name */}
       <div className="flex items-center gap-3 w-36 shrink-0">
-        <div className="w-7 h-7 rounded-md bg-[#1A1A1A] border border-white/[0.06] flex items-center justify-center shrink-0 group-hover:border-[#00D9A8]/20 transition-colors duration-300">
-          <IconComponent className="w-3.5 h-3.5 text-[#52525B] group-hover:text-[#00D9A8] transition-colors duration-300" />
+        <div className="w-7 h-7 rounded-md bg-[#DDE3DF] border border-[#10201B]/[0.10] flex items-center justify-center shrink-0 group-hover:border-[#047857]/20 transition-colors duration-300">
+          <IconComponent className="w-3.5 h-3.5 text-[#5B6470] group-hover:text-[#047857] transition-colors duration-300" />
         </div>
-        <span className="font-display font-600 text-[#A1A1AA] text-sm group-hover:text-white transition-colors duration-200 truncate">
+        <span className="font-display font-600 text-[#4B5563] text-sm group-hover:text-[#10201B] transition-colors duration-200 truncate">
           {tech.name}
         </span>
       </div>
@@ -42,7 +42,7 @@ function SkillBar({ tech, delay = 0, isVisible }) {
           initial={{ opacity: 0 }}
           animate={isVisible ? { opacity: 1 } : {}}
           transition={{ duration: 0.4, delay: delay + 0.8 }}
-          className="font-mono text-[11px] text-[#3F3F46] group-hover:text-[#00D9A8] transition-colors duration-300"
+          className="font-mono text-[11px] text-[#6B7280] group-hover:text-[#047857] transition-colors duration-300"
         >
           {tech.proficiency}%
         </motion.span>
@@ -62,9 +62,9 @@ function CategoryHeader({ label }) {
 
   return (
     <div className="flex items-center gap-3 mb-1 mt-2">
-      <IconComp className="w-3.5 h-3.5 text-[#00D9A8]" />
-      <span className="font-mono text-[10px] text-[#00D9A8] uppercase tracking-[0.15em]">{label}</span>
-      <div className="flex-1 h-px bg-white/[0.04]" />
+      <IconComp className="w-3.5 h-3.5 text-[#047857]" />
+      <span className="font-mono text-[10px] text-[#047857] uppercase tracking-[0.15em]">{label}</span>
+      <div className="flex-1 h-px bg-[#10201B]/[0.06]" />
     </div>
   )
 }
@@ -95,9 +95,9 @@ export default function TechStack() {
           className="mb-12"
         >
           <p className="section-label mb-4">Tech Stack</p>
-          <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-white leading-[1.05] tracking-tight">
+          <h2 className="font-display text-[clamp(2rem,5vw,3.5rem)] font-800 text-[#10201B] leading-[1.05] tracking-tight">
             Tools &<br />
-            <span style={{ WebkitTextStroke: '1px #A1A1AA', color: 'transparent' }}>
+            <span style={{ WebkitTextStroke: '1px #4B5563', color: 'transparent' }}>
               Technologies //
             </span>
           </h2>
@@ -108,7 +108,7 @@ export default function TechStack() {
           initial={{ opacity: 0, y: 12 }}
           animate={titleInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="flex items-center gap-1 mb-12 border-b border-white/[0.04] pb-4"
+          className="flex items-center gap-1 mb-12 border-b border-[#10201B]/[0.10] pb-4"
         >
           {CATEGORIES.map(cat => (
             <button
@@ -169,7 +169,7 @@ export default function TechStack() {
           >
             {/* Primary stack card */}
             <div className="bento-card p-5">
-              <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-4 block">
+              <span className="font-mono text-[10px] text-[#5B6470] uppercase tracking-widest mb-4 block">
                 // primary stack
               </span>
               <div className="space-y-2">
@@ -177,15 +177,15 @@ export default function TechStack() {
                   const t = techStack.find(x => x.name === name)
                   return t ? (
                     <div key={name} className="flex items-center justify-between">
-                      <span className="text-[#A1A1AA] text-sm">{name}</span>
+                      <span className="text-[#4B5563] text-sm">{name}</span>
                       <div className="flex items-center gap-1.5">
                         {[...Array(5)].map((_, i) => (
                           <div
                             key={i}
                             className={`w-1.5 h-1.5 rounded-full ${
                               i < Math.round(t.proficiency / 20)
-                                ? 'bg-[#00D9A8]'
-                                : 'bg-[#1A1A1A]'
+                                ? 'bg-[#047857]'
+                                : 'bg-[#DDE3DF]'
                             }`}
                           />
                         ))}
@@ -198,10 +198,10 @@ export default function TechStack() {
 
             {/* Learning card */}
             <div className="bento-card p-5">
-              <span className="font-mono text-[10px] text-[#52525B] uppercase tracking-widest mb-3 block">
+              <span className="font-mono text-[10px] text-[#5B6470] uppercase tracking-widest mb-3 block">
                 // approach
               </span>
-              <p className="text-[#52525B] text-sm leading-relaxed">
+              <p className="text-[#5B6470] text-sm leading-relaxed">
                 I build full-stack systems end-to-end — from schema design to deployment. Strong preference for clean architecture and maintainable code over cleverness.
               </p>
             </div>
@@ -209,18 +209,18 @@ export default function TechStack() {
             {/* Stats */}
             <div className="bento-card p-5 flex items-center justify-between">
               <div className="text-center">
-                <p className="font-display font-800 text-white text-2xl">{techStack.length}</p>
-                <p className="font-mono text-[9px] text-[#52525B] uppercase tracking-widest mt-1">Tools</p>
+                <p className="font-display font-800 text-[#10201B] text-2xl">{techStack.length}</p>
+                <p className="font-mono text-[9px] text-[#5B6470] uppercase tracking-widest mt-1">Tools</p>
               </div>
-              <div className="w-px h-8 bg-white/[0.06]" />
+              <div className="w-px h-8 bg-[#10201B]/[0.10]" />
               <div className="text-center">
-                <p className="font-display font-800 text-white text-2xl">3</p>
-                <p className="font-mono text-[9px] text-[#52525B] uppercase tracking-widest mt-1">Domains</p>
+                <p className="font-display font-800 text-[#10201B] text-2xl">3</p>
+                <p className="font-mono text-[9px] text-[#5B6470] uppercase tracking-widest mt-1">Domains</p>
               </div>
-              <div className="w-px h-8 bg-white/[0.06]" />
+              <div className="w-px h-8 bg-[#10201B]/[0.10]" />
               <div className="text-center">
-                <p className="font-display font-800 text-[#00D9A8] text-2xl">90%</p>
-                <p className="font-mono text-[9px] text-[#52525B] uppercase tracking-widest mt-1">Laravel</p>
+                <p className="font-display font-800 text-[#047857] text-2xl">90%</p>
+                <p className="font-mono text-[9px] text-[#5B6470] uppercase tracking-widest mt-1">Laravel</p>
               </div>
             </div>
           </motion.div>
