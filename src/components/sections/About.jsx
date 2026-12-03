@@ -265,7 +265,7 @@ export default function About() {
                     <p className="font-display font-700 text-[#10201B]">Staff IT & Fullstack Developer</p>
                     <span className="w-1.5 h-1.5 rounded-full bg-[#047857] animate-mint-pulse" />
                   </div>
-                  <p className="text-[#5B6470] font-mono text-xs">@ PT Sedjahtera Boga Kreasi · Present</p>
+                  <p className="text-[#5B6470] font-mono text-xs">@ PT Sedjahtera Boga Kreasi · Dec 2026 — Present</p>
                   <p className="text-[#4B5563] text-sm mt-2 leading-relaxed">
                     Previously at Shoe Workshop (Jan — Nov 2026): built & architected an end-to-end web ERP & CRM used by ±30 users to manage ±1,150 orders/month — from CS and workshop to QC and delivery.
                   </p>

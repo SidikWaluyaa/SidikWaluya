@@ -3,7 +3,7 @@ export const experience = [
     id: '3',
     company: 'PT Sedjahtera Boga Kreasi',
     role: 'Staff IT & Fullstack Developer',
-    period: 'Sekarang',
+    period: 'Des 2026 - Sekarang',
     current: true,
     image: '/2.webp',
     description: '',
